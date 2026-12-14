@@ -16,7 +16,7 @@ const json = (o, s = 200) =>
   });
 
 export default async (req, context) => {
-  const store = getStore("mt2rush");
+  const store = getStore({ name: "mt2rush", consistency: "strong" });
   let b = {};
   if (req.method === "POST") { try { b = await req.json(); } catch { return json({ error: "json" }, 400); } }
   else if (req.method !== "GET") return json({ error: "méthode" }, 405);
